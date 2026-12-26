@@ -23,6 +23,7 @@ env/
 *.db
 *.sqlite
 *.sqlite3
+data/.cache/
 data/users.db
 data/chroma_db/
 data/rag_chroma_db/

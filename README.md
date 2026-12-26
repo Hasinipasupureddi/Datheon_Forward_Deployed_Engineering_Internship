@@ -210,8 +210,11 @@ python -m venv .venv312
 ### 3. Install Dependencies
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 ```
+
+`requirements.txt` contains production Python dependencies. `requirements-dev.txt`
+adds pytest for local test runs.
 
 ### 4. Configure Environment Variables
 
@@ -258,6 +261,10 @@ The main API is available at:
 Ensure Docker Desktop and Ollama are running.
 
 Configure `.env` with a strong JWT secret before starting the application.
+
+On Linux, set `APP_UID` and `APP_GID` to the host user's numeric IDs before
+building so the non-root containers can write to the bind-mounted `data`
+directory. Docker Desktop can use the default IDs.
 
 Build and start both services:
 

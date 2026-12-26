@@ -3,8 +3,13 @@
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
 
     container_name: datheon-rag-api
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    read_only: true
 
     ports:
       - "127.0.0.1:8000:8000"
@@ -15,9 +20,22 @@
       OLLAMA_MODEL: qwen2.5:3b
       ERP_API_URL: http://erp-mock:8001
       PYTHONUNBUFFERED: "1"
+      HOME: /app/data
+      HF_HOME: /app/data/.cache/huggingface
 
     volumes:
       - ./data:/app/data
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m
+
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 6g
+    pids_limit: 512
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -43,8 +61,13 @@
     build:
       context: .
       dockerfile: Dockerfile.erp
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
 
     container_name: datheon-erp-mock
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    read_only: true
 
     command:
       - uvicorn
@@ -59,9 +82,21 @@
 
     environment:
       PYTHONUNBUFFERED: "1"
+      HOME: /app/data
 
     volumes:
       - ./data:/app/data
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 512m
+    pids_limit: 128
 
     healthcheck:
       test:
