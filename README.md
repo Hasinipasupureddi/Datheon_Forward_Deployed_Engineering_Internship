@@ -543,6 +543,18 @@ Detailed results are available in `scripts/benchmark_report.md`.
 
 These are local benchmark observations, not production SLA guarantees. Results depend on the local machine, model, data, and runtime conditions.
 
+
+### Latest Benchmark Run — 26 December 2026
+
+| Endpoint | Requests | Average | Minimum | Maximum |
+|---|---:|---:|---:|---:|
+| Health | 10 | 2.65 ms | 2.37 ms | 3.47 ms |
+| RAG Query | 3 | 11,721.75 ms | 6,390.55 ms | 22,272.61 ms |
+
+- Successful grounded RAG queries: 3/3
+- LLM: Ollama Qwen 2.5 3B
+- Environment: Local Docker deployment
+
 ## Important Data and Deployment Notes
 
 - User databases, vector databases, environment secrets, and private source documents are not intended for public repository commits.
